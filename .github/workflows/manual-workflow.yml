@@ -20,12 +20,11 @@ run-name: "This Workflow is triggered for ${{ inputs.Environment }} Environment"
 jobs:
   validation:
     runs-on: ubuntu-22.04
-    if: ${{ inputs.environment != 'DEV' && inputs.environment != 'SIT' && inputs.environment != 'none' }}
+    if: ${{ inputs.environment != 'none' }}
     steps:
       - name: Branch Indentification
         run: |
           echo "Hello You are in ${{ inputs.environment }}"
-          echo "For this Environment, we require manual approval"
   
   post-validation:
     runs-on: ubuntu-22.04
