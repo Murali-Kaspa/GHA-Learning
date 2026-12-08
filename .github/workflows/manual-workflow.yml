@@ -26,15 +26,15 @@ jobs:
         run: |
           echo "Hello You are in ${{ inputs.environment }}"
           echo "For this Environment, we require manual approval"
-          
+  
   post-validation:
     runs-on: ubuntu-22.04
     needs: [validation]
+    if: ${{ always() && inputs.environment != 'none' }}
+    environment:
+      name: ${{ inputs.environment }}
     steps:
       - name: Deploying the Application
         run: |
-          echo "Thank you for your approval, Now we r deploying it to ${{ inputs.environment }} Environment"
-          
-    
-  
-    
+          echo "Thank you for your approval."
+          echo "Now we are deploying to ${{ inputs.environment }} Environment"
