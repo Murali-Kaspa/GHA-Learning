@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Branch Approval
-        if: ${{ env.Branch != 'DEV' || env.Branch != 'SIT' }}
+        if: ${{ inputs.Environment != 'DEV' || env.Branch != 'SIT' }}
         run:
           echo "Manual Approval is  Required for the selected Branch ${{ env.Branch }}"
         

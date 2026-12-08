@@ -1,0 +1,39 @@
+name: Manual Workflow
+on: 
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Please select your Environemnt"
+        type: choice
+        required: true
+        default: none
+        options:
+          - DEV
+          - SIT
+          - UAT
+          - SVP
+          - PROD
+          - main
+          - none
+    
+run-name: "This Workflow is triggered for ${{ inputs.Environment }} Environment"
+jobs:
+  validation:
+    runs-on: ubuntu-22.04
+    if: ${{ inputs.environment != 'none' }}
+    steps:
+      - name: Branch Indentification
+        run: |
+          echo "Hello You are in ${{ inputs.environment }}"
+  
+  post-validation:
+    runs-on: ubuntu-22.04
+    needs: [validation]
+    if: ${{ always() && inputs.environment != 'none' }}
+    environment:
+      name: ${{ inputs.environment }}
+    steps:
+      - name: Deploying the Application
+        run: |
+          echo "Thank you for your approval."
+          echo "Now we are deploying to ${{ inputs.environment }} Environment"
