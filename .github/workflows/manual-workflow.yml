@@ -24,7 +24,8 @@ jobs:
     if: ${{ inputs.environment != 'none' }}
     steps:
       - name: Branch Identification
-        run: echo "Selected environment: ${{ inputs.environment }}"
+        run: |
+          echo "Selected environment: ${{ inputs.environment }}"
 
   approval:
     needs: [display-branch]
@@ -50,10 +51,10 @@ jobs:
       name: ${{ inputs.environment }}
     steps:
       - name: Verify the logic for new branches
-        run: echo "This waill wait until the wait-timer completes"
-        run: echo "The selected environment is ${{ inputs.environment }} and it requires manual approval.."
-        
-  
+        run: |
+          echo "This waill wait until the wait-timer completes"
+          echo "The selected environment is ${{ inputs.environment }} and it requires manual approval.."
+         
   
   branch-validation:
     runs-on: ubuntu-22.04
