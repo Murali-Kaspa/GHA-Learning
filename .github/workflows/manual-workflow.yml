@@ -27,9 +27,14 @@ jobs:
           echo "Hello You are in ${{ inputs.environment }}"
   
   testing-the-logic:
+    if: ${{ inputs.environment != 'DEV' && inputs.environment != 'SIT' }}
     runs-on: ubuntu-latest
     environment:
-    name: ${{ inputs.environment }}
+      name: ${{ inputs.environment }}
+    steps:
+      - name: Verify the logic for new branches
+        run: echo "The selected environment is ${{ inputs.environment }} and it requires manual approval.."
+        
   
   
   branch-validation:
