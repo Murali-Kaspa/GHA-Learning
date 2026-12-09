@@ -15,7 +15,11 @@ on:
           - PROD
           - main
           - none
-    
+          
+permissions:
+  contents: read
+  issues: write
+  
 run-name: "This Workflow is triggered for ${{ inputs.Environment }} Environment"
 jobs:
 
