@@ -39,7 +39,7 @@ jobs:
   
   branch-validation:
     runs-on: ubuntu-22.04
-    needs: [display-branch]
+    needs: [display-branch, testing-the-logic]
     if: ${{ always() && inputs.environment != 'none' }}
     environment:
       name: ${{ inputs.environment }}
