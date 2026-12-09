@@ -22,7 +22,6 @@ permissions:
   
 run-name: "This Workflow is triggered for ${{ inputs.Environment }} Environment"
 jobs:
-
   display-branch:
     runs-on: ubuntu-22.04
     if: ${{ inputs.environment != 'none' }}
@@ -31,39 +30,9 @@ jobs:
         run: |
           echo "Selected environment: ${{ inputs.environment }}"
 
-  approval:
-    needs: [display-branch]
-    if: ${{ inputs.environment != 'DEV' && inputs.environment != 'SIT' && inputs.environment != 'none' }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Request Manual Approval
-        uses: trstringer/manual-approval@v1
-        timeout-minutes: 10
-        with:
-          secret: ${{ github.token }}
-          approvers: Murali-Kaspa
-          minimum-approvals: 1
-          issue-title: "Deployment Approval - ${{ inputs.environment }}"
-          issue-body: "Please approve deployment to ${{ inputs.environment }}."
-          polling-interval-seconds: 5
-
-  
-  testing-the-logic:
-    if: ${{ inputs.environment != 'DEV' && inputs.environment != 'SIT' }}
-    runs-on: ubuntu-latest
-    environment:
-      name: ${{ inputs.environment }}
-    steps:
-      - name: Verify the logic for new branches
-        run: |
-          echo "This waill wait until the wait-timer completes"
-          echo "The selected environment is ${{ inputs.environment }} and it requires manual approval.."
-         
-  
   branch-validation:
     runs-on: ubuntu-22.04
-    needs: [display-branch, testing-the-logic]
-    if: ${{ always() && inputs.environment != 'none' }}
+    needs: [display-branch]
     environment:
       name: ${{ inputs.environment }}
     steps:
