@@ -1,0 +1,48 @@
+name: Manual Workflow
+on: 
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Please select your Environemnt"
+        type: choice
+        required: true
+        default: none
+        options:
+          - DEV
+          - SIT
+          - UAT
+          - SVP
+          - PROD
+          - main
+          - none
+          
+permissions:
+  contents: read
+  issues: write
+  
+run-name: "This Workflow is triggered for ${{ inputs.Environment }} Environment"
+jobs:
+
+  display-branch:
+    runs-on: ubuntu-22.04
+    if: ${{ inputs.environment != 'none' }}
+    steps:
+      - name: Branch Identification
+        run: |
+          echo "Selected environment: ${{ inputs.environment }}"
+
+  approval:
+    needs: [display-branch]
+    if: ${{ inputs.environment != 'DEV' && inputs.environment != 'SIT' && inputs.environment != 'none' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request Manual Approval
+        uses: trstringer/manual-approval@v1
+        timeout-minutes: 10
+        with:
+          secret: ${{ github.token }}
+          approvers: Murali-Kaspa
+          minimum-approvals: 1
+          issue-title: "Deployment Approval - ${{ inputs.environment }}"
+          issue-body: "Please approve deployment to ${{ inputs.environment }}."
+          polling-interval-seconds: 5
