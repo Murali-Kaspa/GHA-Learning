@@ -26,6 +26,11 @@ jobs:
         run: |
           echo "Hello You are in ${{ inputs.environment }}"
   
+  testing-the-logic:
+    runs-on: ubuntu-latest
+    environment:
+    name: ${{ inputs.environment }}
+  
   
   branch-validation:
     runs-on: ubuntu-22.04
